@@ -2,7 +2,7 @@
 
 Biblioteca Java para consultar la versión de un JAR mediante el atributo `App-Version` de su manifiesto. Su API tipada distingue una versión encontrada de la ejecución en desarrollo y de la ausencia de metadatos.
 
-**Artefacto Maven:** `local.jarios:version-helper:6.2.0`
+**Artefacto Maven:** `local.jarios:version-helper:6.3.0`
 
 **Repositorio:** [contratacionmalaga/version_helper](https://github.com/contratacionmalaga/version_helper)
 
@@ -10,16 +10,17 @@ Biblioteca Java para consultar la versión de un JAR mediante el atributo `App-V
 
 | Característica | Configuración |
 |---|---|
-| Versión | **6.2.0** |
+| Versión | **6.3.0** |
 | Tipo de artefacto | Biblioteca `jar` |
-| Parent Maven | `local.jarios:jarios-parent:1.0.15` |
+| Parent Maven | `local.jarios:jarios-parent:3.0.0` |
 | Java de referencia y compilación | **21** |
-| Maven mínimo y distribuido mediante Wrapper | **3.9.16** |
+| Maven mínimo | **3.10.0** |
+| Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
 | Publicación | GitHub Packages |
-| Revisión de dependencias y herramientas | 26 de septiembre de 2026 |
+| Revisión de dependencias y herramientas | 21 de diciembre de 2026 |
 
-Esta versión actualiza el parent, las dependencias de logging, las herramientas de construcción y calidad y GitHub Actions. Mantiene la API pública. Consulte el detalle en las [notas de 6.2.0](docs/releases/6.2.0.md).
+La [versión 6.3.0](docs/releases/6.3.0.md) adopta `jarios-parent:3.0.0` y mantiene Java 21 y la API pública. La compilación verifica los atributos `App-Name` y `App-Version` del JAR.
 
 ## Alcance y funcionamiento
 
@@ -38,7 +39,7 @@ La biblioteca consulta exclusivamente `App-Version`: no aplica alternativas basa
 
 ## Requisitos e integración Maven
 
-Se requiere Java 21 o superior. Para compilar se necesita un JDK y Maven 3.9.16 o superior; el Wrapper incluido proporciona Maven.
+Se requiere Java 21 o superior. Para compilar se necesita un JDK y Maven 3.10.0 o superior; el Wrapper incluido proporciona Maven.
 
 Declare la dependencia en el POM consumidor:
 
@@ -46,11 +47,11 @@ Declare la dependencia en el POM consumidor:
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>version-helper</artifactId>
-  <version>6.2.0</version>
+  <version>6.3.0</version>
 </dependency>
 ```
 
-Puede omitir la versión si su parent gestiona la versión deseada. `jarios-parent:1.0.15` todavía gestiona `version-helper:6.1.4`, por lo que utilizar ese parent no selecciona automáticamente la 6.2.0.
+Con `jarios-parent:3.0.0`, declare la versión de `version-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ### Acceso a GitHub Packages
 
@@ -196,7 +197,7 @@ El helper registra mensajes y vacía las salidas estándar. La finalización de 
 
 ## Dependencias
 
-Las versiones se gestionan desde `jarios-parent:1.0.15`.
+Las versiones se heredan de `jarios-parent:3.0.0`, salvo Logback, que se fija en el POM de la biblioteca.
 
 | Dependencia | Versión | Ámbito | Finalidad |
 |---|---|---|---|
@@ -204,7 +205,7 @@ Las versiones se gestionan desde `jarios-parent:1.0.15`.
 | Lombok | 1.18.48 | `provided` | Generación del logger durante la compilación. |
 | JUnit Jupiter | 6.1.3 | `test` | Pruebas automatizadas. |
 | AssertJ Core | 3.27.7 | `test` | Aserciones. |
-| Logback Classic | 1.6.4 | `test` | Logging para pruebas. |
+| Logback Classic | 1.6.10 | `test` | Logging para pruebas. |
 
 La aplicación consumidora proporciona una implementación de logging compatible con SLF4J. Logback está limitado a las pruebas de esta biblioteca.
 
@@ -226,9 +227,9 @@ El parent debe estar disponible mediante el repositorio local, GitHub Packages o
 
 La construcción genera:
 
-- `target/version-helper-6.2.0.jar`
-- `target/version-helper-6.2.0-sources.jar`
-- `target/version-helper-6.2.0-javadoc.jar`
+- `target/version-helper-6.3.0.jar`
+- `target/version-helper-6.3.0-sources.jar`
+- `target/version-helper-6.3.0-javadoc.jar`
 
 La fase `verify` comprueba los atributos `App-Name` y `App-Version` del JAR generado.
 
@@ -255,7 +256,7 @@ En Linux o macOS, sustituya `.\mvnw.cmd` por `./mvnw`.
 | `Dependency Check` | Lunes a las 04:10 UTC; manual | Análisis OWASP y conservación del informe. |
 | `Release Package` | Push de tags `v*`; manual con `release_tag` | Publicación Maven y GitHub Release. |
 
-El tag `v6.2.0` debe apuntar al commit cuyo POM declara `6.2.0`. El workflow comprueba esa coincidencia.
+El tag `v6.3.0` debe apuntar al commit cuyo POM declara `6.3.0`. El workflow comprueba esa coincidencia.
 
 La publicación selecciona el tag, configura Java y el acceso Maven, ejecuta `clean verify`, publica mediante `deploy`, crea la GitHub Release y adjunta los JAR generados. Las notas se mantienen en `docs/releases/<versión>.md`.
 
@@ -278,6 +279,7 @@ La lectura de paquetes utiliza `PACKAGES_TOKEN` o `GITHUB_TOKEN` como alternativ
 
 ## Documentación y mantenimiento
 
+- [Cambios y validación de 6.3.0](docs/releases/6.3.0.md).
 - [Cambios y validación de 6.2.0](docs/releases/6.2.0.md).
 - [Auditoría de agosto de 2026](docs/auditorias/auditoria-viva-2026-08-12.md).
 - [Actualizaciones de agosto de 2026](docs/auditorias/actualizaciones-versiones-2026-08-12.md).
