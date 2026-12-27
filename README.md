@@ -2,7 +2,7 @@
 
 Biblioteca Java para consultar la versión de un JAR mediante el atributo `App-Version` de su manifiesto. Su API tipada distingue una versión encontrada de la ejecución en desarrollo y de la ausencia de metadatos.
 
-**Artefacto Maven:** `local.jarios:version-helper:6.3.1`
+**Artefacto Maven:** `local.jarios:version-helper:6.3.2`
 
 **Repositorio:** [contratacionmalaga/version_helper](https://github.com/contratacionmalaga/version_helper)
 
@@ -10,17 +10,17 @@ Biblioteca Java para consultar la versión de un JAR mediante el atributo `App-V
 
 | Característica | Configuración |
 |---|---|
-| Versión | **6.3.1** |
+| Versión | **6.3.2** |
 | Tipo de artefacto | Biblioteca `jar` |
-| Parent Maven | `local.jarios:jarios-parent:3.0.1` |
+| Parent Maven | `local.jarios:jarios-parent:3.1.0` |
 | Java de referencia y compilación | **21** |
 | Maven mínimo | **3.10.0** |
 | Maven distribuido mediante Wrapper | **3.10.3** |
 | Maven Wrapper | **3.3.4** |
 | Publicación | GitHub Packages |
-| Revisión de dependencias y herramientas | 21 de diciembre de 2026 |
+| Revisión de dependencias y herramientas | 27 de diciembre de 2026 |
 
-La [versión 6.3.1](docs/releases/6.3.1.md) adopta `jarios-parent:3.0.1` y mantiene Java 21 y la API pública. La compilación verifica los atributos `App-Name` y `App-Version` del JAR.
+La [versión 6.3.2](docs/releases/6.3.2.md) adopta `jarios-parent:3.1.0` con Google Java Format 2.0.0. Se mantienen Java 21 y la API pública. La compilación verifica los atributos `App-Name` y `App-Version` del JAR.
 
 ## Alcance y funcionamiento
 
@@ -47,11 +47,11 @@ Declare la dependencia en el POM consumidor:
 <dependency>
   <groupId>local.jarios</groupId>
   <artifactId>version-helper</artifactId>
-  <version>6.3.1</version>
+  <version>6.3.2</version>
 </dependency>
 ```
 
-Con `jarios-parent:3.0.1`, declare la versión de `version-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
+Con `jarios-parent:3.1.0`, declare la versión de `version-helper` en la dependencia o en el `dependencyManagement` de la aplicación.
 
 ### Acceso a GitHub Packages
 
@@ -197,7 +197,7 @@ El helper registra mensajes y vacía las salidas estándar. La finalización de 
 
 ## Dependencias
 
-Las versiones se heredan de `jarios-parent:3.0.1`.
+Las versiones se heredan de `jarios-parent:3.1.0`.
 
 | Dependencia | Versión | Ámbito | Finalidad |
 |---|---|---|---|
@@ -227,9 +227,9 @@ El parent debe estar disponible mediante el repositorio local, GitHub Packages o
 
 La construcción genera:
 
-- `target/version-helper-6.3.1.jar`
-- `target/version-helper-6.3.1-sources.jar`
-- `target/version-helper-6.3.1-javadoc.jar`
+- `target/version-helper-6.3.2.jar`
+- `target/version-helper-6.3.2-sources.jar`
+- `target/version-helper-6.3.2-javadoc.jar`
 
 La fase `verify` comprueba los atributos `App-Name` y `App-Version` del JAR generado.
 
@@ -256,7 +256,7 @@ En Linux o macOS, sustituya `.\mvnw.cmd` por `./mvnw`.
 | `Dependency Check` | Lunes a las 04:10 UTC; manual | Análisis OWASP y conservación del informe. |
 | `Release Package` | Push de tags `v*`; manual con `release_tag` | Publicación Maven y GitHub Release. |
 
-El tag `v6.3.1` debe apuntar al commit cuyo POM declara `6.3.1`. El workflow comprueba esa coincidencia.
+El tag `v6.3.2` debe apuntar al commit cuyo POM declara `6.3.2`. El workflow comprueba esa coincidencia.
 
 La publicación selecciona el tag, configura Java y el acceso Maven, ejecuta `clean verify`, publica mediante `deploy`, crea la GitHub Release y adjunta los JAR generados. Las notas se mantienen en `docs/releases/<versión>.md`.
 
@@ -279,6 +279,7 @@ La lectura de paquetes utiliza `PACKAGES_TOKEN` o `GITHUB_TOKEN` como alternativ
 
 ## Documentación y mantenimiento
 
+- [Cambios y validación de 6.3.2](docs/releases/6.3.2.md).
 - [Cambios y validación de 6.3.1](docs/releases/6.3.1.md).
 - [Cambios y validación de 6.2.0](docs/releases/6.2.0.md).
 - [Auditoría de agosto de 2026](docs/auditorias/auditoria-viva-2026-08-12.md).
